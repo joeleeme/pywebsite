@@ -48,11 +48,33 @@ input:focus, select:focus { outline: 2px solid #cde2ff; border-color: #cde2ff; }
 .toolbar input, .toolbar select { min-width: 140px; }
 
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px; }
-.column { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; min-height: 60vh; }
-.column h3 { margin: 6px 8px 10px; }
+
+.column {
+  --lane-accent: #94a3b8;
+  --lane-tint: #f8fafc;
+  background: var(--lane-tint);
+  border: 1px solid color-mix(in srgb, var(--lane-accent) 35%, var(--border));
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 60vh;
+}
+.column h3 {
+  margin: 6px 8px 10px;
+  color: color-mix(in srgb, var(--lane-accent) 65%, var(--text));
+}
 .dropzone { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px; border-radius: 12px; border: 2px dashed transparent; }
 
-.dropzone.drag-over { border-color: #cde2ff; background: #f8fbff; }
+.column[data-status="backlog"] { --lane-accent: #64748b; --lane-tint: #f8fafc; }
+.column[data-status="inprogress"] { --lane-accent: #2563eb; --lane-tint: #eff6ff; }
+.column[data-status="review"] { --lane-accent: #d97706; --lane-tint: #fffbeb; }
+.column[data-status="done"] { --lane-accent: #059669; --lane-tint: #ecfdf5; }
+
+.dropzone.drag-over {
+  border-color: color-mix(in srgb, var(--lane-accent) 50%, #cde2ff);
+  background: color-mix(in srgb, var(--lane-tint) 85%, #ffffff);
+}
 
 .task { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.03); cursor: grab; }
 .task:active { cursor: grabbing; }
@@ -89,3 +111,7 @@ button.tiny:hover { background: #eef2ff; }
 :root[data-theme="dark"] .topbar { background: rgba(15, 23, 42, 0.6); border-bottom-color: var(--border); }
 :root[data-theme="dark"] input, :root[data-theme="dark"] select { background: #0b1220; color: var(--text); border-color: var(--border); }
 :root[data-theme="dark"] .task { background: #0b1220; }
+:root[data-theme="dark"] .column[data-status="backlog"] { --lane-tint: #0f172a; }
+:root[data-theme="dark"] .column[data-status="inprogress"] { --lane-tint: #0b1a32; }
+:root[data-theme="dark"] .column[data-status="review"] { --lane-tint: #2a1d0a; }
+:root[data-theme="dark"] .column[data-status="done"] { --lane-tint: #0b2219; }
